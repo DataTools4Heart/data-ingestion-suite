@@ -47,6 +47,9 @@
         "encounter" : "{{mpp:createFhirReferenceWithHashedId('Encounter', admission_id)}}",
         "identifier" : [ {
           "value" : "{{admission_id & '-' & patient_id & '-' & admission_date.toString() & '-' & loinc & '-' value.toString()}}"
+        } ],
+        "interpretation" : [ {
+          "text" : "{{? iif(loinc = '89579-7' or loinc = '10839-9' or loinc = '67151-1' or loinc = '6598-7', 'unknown')}}"
         } ]
       }
     }
