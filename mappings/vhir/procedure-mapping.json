@@ -9,14 +9,14 @@
       "alias": "omopProcedure",
       "url": "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-ProcedureOccurrence",
       "joinOn": [
-        "PERSON_ID"
+        "person_id"
       ]
     },
     {
       "alias": "omopVisit",
       "url": "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-VisitOccurrence",
       "joinOn": [
-        "PERSON_ID"
+        "person_id"
       ]
     }
   ],
@@ -25,12 +25,12 @@
     {
       "name": "procedureCodes",
       "language": "text/fhirpath",
-      "expression": "trms:translateToCoding(PROCEDURE_CONCEPT_ID.toString(), 'https://www.ohdsi.org/omop', 'https://datatools4heart.eu/fhir/mappings/ConceptMap/omop-to-icd10pcs')"
+      "expression": "trms:translateToCoding(procedure_concept_id.toString(), 'https://www.ohdsi.org/omop', 'https://datatools4heart.eu/fhir/mappings/ConceptMap/omop-to-icd10pcs')"
     }
   ],
   "mapping": [
     {
-      "description": "A FHIR Procedure resource is generated for each row in the source data. If the 'QUANTITY' field indicates a value greater than 1, multiple Procedure resources are created accordingly. For example, if 'QUANTITY' equals 3, three identical Procedure resources are generated, differing only in their unique IDs.",
+      "description": "A FHIR Procedure resource is generated for each row in the source data. If the 'quantity' field indicates a value greater than 1, multiple Procedure resources are created accordingly. For example, if 'quantity' equals 3, three identical Procedure resources are generated, differing only in their unique IDs.",
       "precondition": {
         "name": "procedureCodesExist",
         "language": "text/fhirpath",
@@ -40,9 +40,9 @@
         "name": "result",
         "language": "application/fhir-template+json",
         "value": {
-          "{{#index}}": "{{utl:indices(1, iif(QUANTITY.exists(),QUANTITY.toInteger(),1))}}",
+          "{{#index}}": "{{utl:indices(1, iif(quantity.exists(),quantity.toInteger(),1))}}",
           "{{*}}": {
-            "id": "{{mpp:getHashedId('Procedure', ID_PREFIX & PROCEDURE_OCCURRENCE_ID.toString() & %index.toString())}}",
+            "id": "{{mpp:getHashedId('Procedure', id_prefix & procedure_occurrence_id.toString() & %index.toString())}}",
             "meta": {
               "profile": [
                 "https://datatools4heart.eu/fhir/StructureDefinition/HFR-Procedure"
@@ -65,9 +65,9 @@
                 "{{* %procedureCodes}}"
               ]
             },
-            "subject": "{{mpp:createFhirReferenceWithHashedId('Patient', PERSON_ID.toString())}}",
-            "encounter": "{{? %omopVisit.select(iif($this.VISIT_START_DATE <= %context.PROCEDURE_DATE and $this.VISIT_END_DATE >= %context.PROCEDURE_DATE,mpp:createFhirReferenceWithHashedId('Encounter', $this.VISIT_OCCURRENCE_ID.toString()),{})).first()}}",
-            "occurrenceDateTime": "{{iif(PROCEDURE_DATETIME.empty(), PROCEDURE_DATE, PROCEDURE_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'))}}",
+            "subject": "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
+            "encounter": "{{? %omopVisit.where($this.visit_start_date <= %context.procedure_date and $this.visit_end_date >= %context.procedure_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.procedure_date and $this.visit_end_date >= %context.procedure_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}",
+            "occurrenceDateTime": "{{iif(procedure_datetime.empty(), procedure_date, procedure_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'))}}",
             "status": "completed"
           }
         }

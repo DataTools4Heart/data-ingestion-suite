@@ -22,8 +22,8 @@
         "code" : "Element"
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_EXPOSURE_ID",
-      "path" : "OMOP-DrugExposure.DRUG_EXPOSURE_ID",
+      "id" : "OMOP-DrugExposure.drug_exposure_id",
+      "path" : "OMOP-DrugExposure.drug_exposure_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -31,8 +31,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.PERSON_ID",
-      "path" : "OMOP-DrugExposure.PERSON_ID",
+      "id" : "OMOP-DrugExposure.person_id",
+      "path" : "OMOP-DrugExposure.person_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -40,8 +40,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_CONCEPT_ID",
-      "path" : "OMOP-DrugExposure.DRUG_CONCEPT_ID",
+      "id" : "OMOP-DrugExposure.drug_concept_id",
+      "path" : "OMOP-DrugExposure.drug_concept_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -49,8 +49,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_EXPOSURE_START_DATE",
-      "path" : "OMOP-DrugExposure.DRUG_EXPOSURE_START_DATE",
+      "id" : "OMOP-DrugExposure.drug_exposure_start_date",
+      "path" : "OMOP-DrugExposure.drug_exposure_start_date",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -58,8 +58,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/date" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_EXPOSURE_START_DATETIME",
-      "path" : "OMOP-DrugExposure.DRUG_EXPOSURE_START_DATETIME",
+      "id" : "OMOP-DrugExposure.drug_exposure_start_datetime",
+      "path" : "OMOP-DrugExposure.drug_exposure_start_datetime",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -67,8 +67,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/dateTime" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_EXPOSURE_END_DATE",
-      "path" : "OMOP-DrugExposure.DRUG_EXPOSURE_END_DATE",
+      "id" : "OMOP-DrugExposure.drug_exposure_end_date",
+      "path" : "OMOP-DrugExposure.drug_exposure_end_date",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -76,8 +76,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/date" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_EXPOSURE_END_DATETIME",
-      "path" : "OMOP-DrugExposure.DRUG_EXPOSURE_END_DATETIME",
+      "id" : "OMOP-DrugExposure.drug_exposure_end_datetime",
+      "path" : "OMOP-DrugExposure.drug_exposure_end_datetime",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -85,8 +85,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/dateTime" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.VERBATIM_END_DATE",
-      "path" : "OMOP-DrugExposure.VERBATIM_END_DATE",
+      "id" : "OMOP-DrugExposure.verbatim_end_date",
+      "path" : "OMOP-DrugExposure.verbatim_end_date",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -94,8 +94,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/date" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_TYPE_CONCEPT_ID",
-      "path" : "OMOP-DrugExposure.DRUG_TYPE_CONCEPT_ID",
+      "id" : "OMOP-DrugExposure.drug_type_concept_id",
+      "path" : "OMOP-DrugExposure.drug_type_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -103,8 +103,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.STOP_REASON",
-      "path" : "OMOP-DrugExposure.STOP_REASON",
+      "id" : "OMOP-DrugExposure.stop_reason",
+      "path" : "OMOP-DrugExposure.stop_reason",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -112,8 +112,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.REFILLS",
-      "path" : "OMOP-DrugExposure.REFILLS",
+      "id" : "OMOP-DrugExposure.refills",
+      "path" : "OMOP-DrugExposure.refills",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -121,8 +121,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.QUANTITY",
-      "path" : "OMOP-DrugExposure.QUANTITY",
+      "id" : "OMOP-DrugExposure.quantity",
+      "path" : "OMOP-DrugExposure.quantity",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -130,8 +130,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/decimal" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DAYS_SUPPLY",
-      "path" : "OMOP-DrugExposure.DAYS_SUPPLY",
+      "id" : "OMOP-DrugExposure.days_supply",
+      "path" : "OMOP-DrugExposure.days_supply",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -139,8 +139,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.SIG",
-      "path" : "OMOP-DrugExposure.SIG",
+      "id" : "OMOP-DrugExposure.sig",
+      "path" : "OMOP-DrugExposure.sig",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -148,8 +148,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.ROUTE_CONCEPT_ID",
-      "path" : "OMOP-DrugExposure.ROUTE_CONCEPT_ID",
+      "id" : "OMOP-DrugExposure.route_concept_id",
+      "path" : "OMOP-DrugExposure.route_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -157,8 +157,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.LOT_NUMBER",
-      "path" : "OMOP-DrugExposure.LOT_NUMBER",
+      "id" : "OMOP-DrugExposure.lot_number",
+      "path" : "OMOP-DrugExposure.lot_number",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -166,8 +166,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.PROVIDER_ID",
-      "path" : "OMOP-DrugExposure.PROVIDER_ID",
+      "id" : "OMOP-DrugExposure.provider_id",
+      "path" : "OMOP-DrugExposure.provider_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -175,8 +175,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.VISIT_OCCURRENCE_ID",
-      "path" : "OMOP-DrugExposure.VISIT_OCCURRENCE_ID",
+      "id" : "OMOP-DrugExposure.visit_occurrence_id",
+      "path" : "OMOP-DrugExposure.visit_occurrence_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -184,8 +184,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.VISIT_DETAIL_ID",
-      "path" : "OMOP-DrugExposure.VISIT_DETAIL_ID",
+      "id" : "OMOP-DrugExposure.visit_detail_id",
+      "path" : "OMOP-DrugExposure.visit_detail_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -193,8 +193,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_SOURCE_VALUE",
-      "path" : "OMOP-DrugExposure.DRUG_SOURCE_VALUE",
+      "id" : "OMOP-DrugExposure.drug_source_value",
+      "path" : "OMOP-DrugExposure.drug_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -202,8 +202,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_SOURCE_CONCEPT_ID",
-      "path" : "OMOP-DrugExposure.DRUG_SOURCE_CONCEPT_ID",
+      "id" : "OMOP-DrugExposure.drug_source_concept_id",
+      "path" : "OMOP-DrugExposure.drug_source_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -211,8 +211,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.ROUTE_SOURCE_VALUE",
-      "path" : "OMOP-DrugExposure.ROUTE_SOURCE_VALUE",
+      "id" : "OMOP-DrugExposure.route_source_value",
+      "path" : "OMOP-DrugExposure.route_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -220,8 +220,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.DOSE_UNIT_SOURCE_VALUE",
-      "path" : "OMOP-DrugExposure.DOSE_UNIT_SOURCE_VALUE",
+      "id" : "OMOP-DrugExposure.dose_unit_source_value",
+      "path" : "OMOP-DrugExposure.dose_unit_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -229,8 +229,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-DrugExposure.FREQ_CLEAN",
-      "path" : "OMOP-DrugExposure.FREQ_CLEAN",
+      "id" : "OMOP-DrugExposure.freq_clean",
+      "path" : "OMOP-DrugExposure.freq_clean",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -240,8 +240,8 @@
       "definition" : "Human-readable frequency text",
       "short" : "Frequency"
     }, {
-      "id" : "OMOP-DrugExposure.NRO_PER_DAY",
-      "path" : "OMOP-DrugExposure.NRO_PER_DAY",
+      "id" : "OMOP-DrugExposure.nro_per_day",
+      "path" : "OMOP-DrugExposure.nro_per_day",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -251,8 +251,8 @@
       "definition" : "Numeric frequency per day",
       "short" : "Frequency per day"
     }, {
-      "id" : "OMOP-DrugExposure.IFNEEDED",
-      "path" : "OMOP-DrugExposure.IFNEEDED",
+      "id" : "OMOP-DrugExposure.ifneeded",
+      "path" : "OMOP-DrugExposure.ifneeded",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -262,8 +262,8 @@
       "definition" : "whether it’s taken regularly or only when required",
       "short" : "If needed"
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_NAME",
-      "path" : "OMOP-DrugExposure.DRUG_NAME",
+      "id" : "OMOP-DrugExposure.drug_name",
+      "path" : "OMOP-DrugExposure.drug_name",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -273,8 +273,8 @@
       "definition" : "Drug name",
       "short" : "Drug name"
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_NAME_1",
-      "path" : "OMOP-DrugExposure.DRUG_NAME_1",
+      "id" : "OMOP-DrugExposure.drug_name_1",
+      "path" : "OMOP-DrugExposure.drug_name_1",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -284,8 +284,8 @@
       "definition" : "Name of first substance",
       "short" : "First Substance Name"
     }, {
-      "id" : "OMOP-DrugExposure.DOSAGE_1",
-      "path" : "OMOP-DrugExposure.DOSAGE_1",
+      "id" : "OMOP-DrugExposure.dosage_1",
+      "path" : "OMOP-DrugExposure.dosage_1",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -295,8 +295,8 @@
       "definition" : "Dosage of first substance",
       "short" : "First Substance Dosage"
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_1_UOF",
-      "path" : "OMOP-DrugExposure.DRUG_1_UOF",
+      "id" : "OMOP-DrugExposure.drug_1_uof",
+      "path" : "OMOP-DrugExposure.drug_1_uof",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -306,8 +306,8 @@
       "definition" : "Unit of first substance",
       "short" : "First Substance Unit"
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_ATC_1",
-      "path" : "OMOP-DrugExposure.DRUG_ATC_1",
+      "id" : "OMOP-DrugExposure.drug_atc_1",
+      "path" : "OMOP-DrugExposure.drug_atc_1",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -317,8 +317,8 @@
       "definition" : "ATC code of first substance",
       "short" : "First Substance ATC Code"
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_NAME_2",
-      "path" : "OMOP-DrugExposure.DRUG_NAME_2",
+      "id" : "OMOP-DrugExposure.drug_name_2",
+      "path" : "OMOP-DrugExposure.drug_name_2",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -328,8 +328,8 @@
       "definition" : "Name of second substance",
       "short" : "Second Substance Name"
     }, {
-      "id" : "OMOP-DrugExposure.DOSAGE_2",
-      "path" : "OMOP-DrugExposure.DOSAGE_2",
+      "id" : "OMOP-DrugExposure.dosage_2",
+      "path" : "OMOP-DrugExposure.dosage_2",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -339,8 +339,8 @@
       "definition" : "Dosage of second substance",
       "short" : "Second Substance Dosage"
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_2_UOF",
-      "path" : "OMOP-DrugExposure.DRUG_2_UOF",
+      "id" : "OMOP-DrugExposure.drug_2_uof",
+      "path" : "OMOP-DrugExposure.drug_2_uof",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -350,8 +350,8 @@
       "definition" : "Unit of second substance",
       "short" : "Second Substance Unit"
     }, {
-      "id" : "OMOP-DrugExposure.DRUG_ATC_2",
-      "path" : "OMOP-DrugExposure.DRUG_ATC_2",
+      "id" : "OMOP-DrugExposure.drug_atc_2",
+      "path" : "OMOP-DrugExposure.drug_atc_2",
       "min" : 0,
       "max" : "1",
       "type" : [ {

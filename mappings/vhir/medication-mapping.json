@@ -7,11 +7,11 @@
   "source" : [ {
     "alias" : "omopDrugExposure",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-DrugExposure",
-    "joinOn" : [ "PERSON_ID" ]
+    "joinOn" : [ "person_id" ]
   }, {
     "alias" : "omopVisit",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-VisitOccurrence",
-    "joinOn" : [ "PERSON_ID" ]
+    "joinOn" : [ "person_id" ]
   } ],
   "context" : {
     "omopToAtcConceptMap" : {
@@ -22,52 +22,52 @@
   "variable" : [ {
     "name" : "atcCodes",
     "language" : "text/fhirpath",
-    "expression" : "mpp:getConcept(%omopToAtcConceptMap, DRUG_CONCEPT_ID.toString())"
+    "expression" : "mpp:getConcept(%omopToAtcConceptMap, drug_concept_id.toString())"
   } ],
   "mapping" : [ {
-    "description" : "VHIR informed that DRUG_EXPOSURE table only have prescription records so we map to MedicationRequest. SIDIAP_DRUG_EXPOSURE rows (ID_PREFIX 'sidiap', both prescriptions and pharmacy dispensations) are also mapped to MedicationRequest; their DRUG_SOURCE_VALUE is the ATC code, so it is used directly instead of the OMOP-to-ATC concept map.",
+    "description" : "VHIR informed that DRUG_EXPOSURE table only have prescription records so we map to MedicationRequest. SIDIAP_DRUG_EXPOSURE rows (id_prefix 'sidiap', both prescriptions and pharmacy dispensations) are also mapped to MedicationRequest; their drug_source_value is the ATC code, so it is used directly instead of the OMOP-to-ATC concept map.",
     "precondition" : {
       "name" : "atcCodesExist",
       "language" : "text/fhirpath",
-      "expression" : "iif(ID_PREFIX = 'sidiap', DRUG_SOURCE_VALUE.exists($this != ''), %atcCodes.exists())"
+      "expression" : "iif(id_prefix = 'sidiap', drug_source_value.exists($this != ''), %atcCodes.exists())"
     },
     "expression" : {
       "name" : "medication-request",
       "language" : "application/fhir-template+json",
       "value" : {
-        "id" : "{{mpp:getHashedId('MedicationRequest', ID_PREFIX & DRUG_EXPOSURE_ID.toString())}}",
+        "id" : "{{mpp:getHashedId('MedicationRequest', id_prefix & drug_exposure_id.toString())}}",
         "meta" : {
           "profile" : [ "https://datatools4heart.eu/fhir/StructureDefinition/HFR-MedicationRequest" ]
         },
         "resourceType" : "MedicationRequest",
         "medication" : {
           "concept" : {
-            "coding" : [ "{{* iif(ID_PREFIX = 'sidiap', utl:createFhirCoding('http://www.whocc.no/atc', DRUG_SOURCE_VALUE, {}), %atcCodes.select(utl:createFhirCoding(target_system, target_code, target_display)))}}" ]
+            "coding" : [ "{{* iif(id_prefix = 'sidiap', utl:createFhirCoding('http://www.whocc.no/atc', drug_source_value, {}), %atcCodes.select(utl:createFhirCoding(target_system, target_code, target_display)))}}" ]
           }
         },
-        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', PERSON_ID.toString())}}",
-        "encounter" : "{{? %omopVisit.select(iif($this.VISIT_START_DATE <= %context.DRUG_EXPOSURE_START_DATE and $this.VISIT_END_DATE >= %context.DRUG_EXPOSURE_START_DATE, mpp:createFhirReferenceWithHashedId('Encounter', $this.VISIT_OCCURRENCE_ID.toString()),{})).first() }}",
+        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
+        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first() }}",
         "status" : "completed",
         "intent" : "order",
         "effectiveDosePeriod" : {
-          "start" : "{{iif(DRUG_EXPOSURE_START_DATETIME.exists(), DRUG_EXPOSURE_START_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), DRUG_EXPOSURE_START_DATE)}}",
-          "end" : "{{? iif(DRUG_EXPOSURE_END_DATETIME.exists(), DRUG_EXPOSURE_END_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), DRUG_EXPOSURE_END_DATE)}}"
+          "start" : "{{iif(drug_exposure_start_datetime.exists(), drug_exposure_start_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), drug_exposure_start_date)}}",
+          "end" : "{{? iif(drug_exposure_end_datetime.exists(), drug_exposure_end_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), drug_exposure_end_date)}}"
         },
         "dosageInstruction" : [ {
           "timing" : {
             "repeat" : {
-              "{{#repeatVar}}" : "{{iif(NRO_PER_DAY != 0, true, {})}}",
+              "{{#repeatVar}}" : "{{iif(nro_per_day != 0, true, {})}}",
               "{{?}}" : {
-                "frequency" : "{{NRO_PER_DAY}}",
+                "frequency" : "{{nro_per_day}}",
                 "period" : "{{'1'.toDecimal()}}",
                 "periodUnit" : "d"
               }
             }
           },
-          "asNeeded" : "{{? iif(IFNEEDED.exists(),IFNEEDED = 1 , {})}}",
+          "asNeeded" : "{{? iif(ifneeded.exists(),ifneeded = 1 , {})}}",
           "doseAndRate" : [ {
             "doseQuantity" : {
-              "value" : "{{? QUANTITY.toDecimal()}}"
+              "value" : "{{? quantity.toDecimal()}}"
             }
           } ]
         } ]
@@ -78,45 +78,45 @@
     "precondition" : {
       "name" : "firstSubstanceExists",
       "language" : "text/fhirpath",
-      "expression" : "iif(DRUG_ATC_1.exists() and DRUG_NAME_1.exists() and DOSAGE_1.exists() and DRUG_1_UOF.exists(),true)"
+      "expression" : "iif(drug_atc_1.exists() and drug_name_1.exists() and dosage_1.exists() and drug_1_uof.exists(),true)"
     },
     "expression" : {
       "name" : "firstSubstance",
       "language" : "application/fhir-template+json",
       "value" : {
-        "id" : "{{mpp:getHashedId('MedicationRequest', ID_PREFIX & DRUG_EXPOSURE_ID.toString() & 'first-substance')}}",
+        "id" : "{{mpp:getHashedId('MedicationRequest', id_prefix & drug_exposure_id.toString() & 'first-substance')}}",
         "meta" : {
           "profile" : [ "https://datatools4heart.eu/fhir/StructureDefinition/HFR-MedicationRequest" ]
         },
         "resourceType" : "MedicationRequest",
         "medication" : {
-          "concept" : "{{utl:createFhirCodeableConcept('http://www.whocc.no/atc',DRUG_ATC_1 , DRUG_NAME_1)}}"
+          "concept" : "{{utl:createFhirCodeableConcept('http://www.whocc.no/atc',drug_atc_1 , drug_name_1)}}"
         },
-        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', PERSON_ID.toString())}}",
-        "encounter" : "{{? %omopVisit.select(iif($this.VISIT_START_DATE <= %context.DRUG_EXPOSURE_START_DATE and $this.VISIT_END_DATE >= %context.DRUG_EXPOSURE_START_DATE, mpp:createFhirReferenceWithHashedId('Encounter', $this.VISIT_OCCURRENCE_ID.toString()),{})).first() }}",
-        "basedOn" : [ "{{mpp:createFhirReferenceWithHashedId('MedicationRequest', ID_PREFIX & DRUG_EXPOSURE_ID.toString())}}" ],
+        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
+        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first() }}",
+        "basedOn" : [ "{{mpp:createFhirReferenceWithHashedId('MedicationRequest', id_prefix & drug_exposure_id.toString())}}" ],
         "status" : "completed",
         "intent" : "order",
         "effectiveDosePeriod" : {
-          "start" : "{{iif(DRUG_EXPOSURE_START_DATETIME.exists(), DRUG_EXPOSURE_START_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), DRUG_EXPOSURE_START_DATE)}}",
-          "end" : "{{? iif(DRUG_EXPOSURE_END_DATETIME.exists(), DRUG_EXPOSURE_END_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), DRUG_EXPOSURE_END_DATE)}}"
+          "start" : "{{iif(drug_exposure_start_datetime.exists(), drug_exposure_start_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), drug_exposure_start_date)}}",
+          "end" : "{{? iif(drug_exposure_end_datetime.exists(), drug_exposure_end_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), drug_exposure_end_date)}}"
         },
         "dosageInstruction" : [ {
           "timing" : {
             "repeat" : {
-              "{{#repeatVar}}" : "{{iif(NRO_PER_DAY != 0, true, {})}}",
+              "{{#repeatVar}}" : "{{iif(nro_per_day != 0, true, {})}}",
               "{{?}}" : {
-                "frequency" : "{{NRO_PER_DAY}}",
+                "frequency" : "{{nro_per_day}}",
                 "period" : "{{'1'.toDecimal()}}",
                 "periodUnit" : "d"
               }
             }
           },
-          "asNeeded" : "{{? iif(IFNEEDED.exists(),IFNEEDED = 1 , {})}}",
+          "asNeeded" : "{{? iif(ifneeded.exists(),ifneeded = 1 , {})}}",
           "doseAndRate" : [ {
             "doseQuantity" : {
-              "value" : "{{DOSAGE_1}}",
-              "unit" : "{{DRUG_1_UOF}}"
+              "value" : "{{dosage_1}}",
+              "unit" : "{{drug_1_uof}}"
             }
           } ]
         } ]
@@ -127,45 +127,45 @@
     "precondition" : {
       "name" : "secondSubstanceExists",
       "language" : "text/fhirpath",
-      "expression" : "iif(DRUG_ATC_2.exists() and DRUG_NAME_2.exists() and DOSAGE_2.exists() and DRUG_2_UOF.exists(),true)"
+      "expression" : "iif(drug_atc_2.exists() and drug_name_2.exists() and dosage_2.exists() and drug_2_uof.exists(),true)"
     },
     "expression" : {
       "name" : "secondSubstance",
       "language" : "application/fhir-template+json",
       "value" : {
-        "id" : "{{mpp:getHashedId('MedicationRequest', ID_PREFIX & DRUG_EXPOSURE_ID.toString() & 'second-substance')}}",
+        "id" : "{{mpp:getHashedId('MedicationRequest', id_prefix & drug_exposure_id.toString() & 'second-substance')}}",
         "meta" : {
           "profile" : [ "https://datatools4heart.eu/fhir/StructureDefinition/HFR-MedicationRequest" ]
         },
         "resourceType" : "MedicationRequest",
         "medication" : {
-          "concept" : "{{utl:createFhirCodeableConcept('http://www.whocc.no/atc',DRUG_ATC_2, DRUG_NAME_2)}}"
+          "concept" : "{{utl:createFhirCodeableConcept('http://www.whocc.no/atc',drug_atc_2, drug_name_2)}}"
         },
-        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', PERSON_ID.toString())}}",
-        "encounter" : "{{? %omopVisit.select(iif($this.VISIT_START_DATE <= %context.DRUG_EXPOSURE_START_DATE and $this.VISIT_END_DATE >= %context.DRUG_EXPOSURE_START_DATE, mpp:createFhirReferenceWithHashedId('Encounter', $this.VISIT_OCCURRENCE_ID.toString()),{})).first() }}",
-        "basedOn" : [ "{{mpp:createFhirReferenceWithHashedId('MedicationRequest', ID_PREFIX & DRUG_EXPOSURE_ID.toString())}}" ],
+        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
+        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first() }}",
+        "basedOn" : [ "{{mpp:createFhirReferenceWithHashedId('MedicationRequest', id_prefix & drug_exposure_id.toString())}}" ],
         "status" : "completed",
         "intent" : "order",
         "effectiveDosePeriod" : {
-          "start" : "{{iif(DRUG_EXPOSURE_START_DATETIME.exists(), DRUG_EXPOSURE_START_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), DRUG_EXPOSURE_START_DATE)}}",
-          "end" : "{{? iif(DRUG_EXPOSURE_END_DATETIME.exists(), DRUG_EXPOSURE_END_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), DRUG_EXPOSURE_END_DATE)}}"
+          "start" : "{{iif(drug_exposure_start_datetime.exists(), drug_exposure_start_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), drug_exposure_start_date)}}",
+          "end" : "{{? iif(drug_exposure_end_datetime.exists(), drug_exposure_end_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), drug_exposure_end_date)}}"
         },
         "dosageInstruction" : [ {
           "timing" : {
             "repeat" : {
-              "{{#repeatVar}}" : "{{iif(NRO_PER_DAY != 0, true, {})}}",
+              "{{#repeatVar}}" : "{{iif(nro_per_day != 0, true, {})}}",
               "{{?}}" : {
-                "frequency" : "{{NRO_PER_DAY}}",
+                "frequency" : "{{nro_per_day}}",
                 "period" : "{{'1'.toDecimal()}}",
                 "periodUnit" : "d"
               }
             }
           },
-          "asNeeded" : "{{? iif(IFNEEDED.exists(),IFNEEDED = 1 , {})}}",
+          "asNeeded" : "{{? iif(ifneeded.exists(),ifneeded = 1 , {})}}",
           "doseAndRate" : [ {
             "doseQuantity" : {
-              "value" : "{{DOSAGE_2}}",
-              "unit" : "{{DRUG_2_UOF}}"
+              "value" : "{{dosage_2}}",
+              "unit" : "{{drug_2_uof}}"
             }
           } ]
         } ]

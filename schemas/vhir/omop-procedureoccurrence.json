@@ -22,8 +22,8 @@
         "code" : "Element"
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PROCEDURE_OCCURRENCE_ID",
-      "path" : "OMOP-ProcedureOccurrence.PROCEDURE_OCCURRENCE_ID",
+      "id" : "OMOP-ProcedureOccurrence.procedure_occurrence_id",
+      "path" : "OMOP-ProcedureOccurrence.procedure_occurrence_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -31,8 +31,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PERSON_ID",
-      "path" : "OMOP-ProcedureOccurrence.PERSON_ID",
+      "id" : "OMOP-ProcedureOccurrence.person_id",
+      "path" : "OMOP-ProcedureOccurrence.person_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -40,8 +40,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PROCEDURE_CONCEPT_ID",
-      "path" : "OMOP-ProcedureOccurrence.PROCEDURE_CONCEPT_ID",
+      "id" : "OMOP-ProcedureOccurrence.procedure_concept_id",
+      "path" : "OMOP-ProcedureOccurrence.procedure_concept_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -49,8 +49,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PROCEDURE_DATE",
-      "path" : "OMOP-ProcedureOccurrence.PROCEDURE_DATE",
+      "id" : "OMOP-ProcedureOccurrence.procedure_date",
+      "path" : "OMOP-ProcedureOccurrence.procedure_date",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -58,8 +58,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/date" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PROCEDURE_DATETIME",
-      "path" : "OMOP-ProcedureOccurrence.PROCEDURE_DATETIME",
+      "id" : "OMOP-ProcedureOccurrence.procedure_datetime",
+      "path" : "OMOP-ProcedureOccurrence.procedure_datetime",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -67,8 +67,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/dateTime" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PROCEDURE_TYPE_CONCEPT_ID",
-      "path" : "OMOP-ProcedureOccurrence.PROCEDURE_TYPE_CONCEPT_ID",
+      "id" : "OMOP-ProcedureOccurrence.procedure_type_concept_id",
+      "path" : "OMOP-ProcedureOccurrence.procedure_type_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -76,8 +76,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.MODIFIER_CONCEPT_ID",
-      "path" : "OMOP-ProcedureOccurrence.MODIFIER_CONCEPT_ID",
+      "id" : "OMOP-ProcedureOccurrence.modifier_concept_id",
+      "path" : "OMOP-ProcedureOccurrence.modifier_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -85,8 +85,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.QUANTITY",
-      "path" : "OMOP-ProcedureOccurrence.QUANTITY",
+      "id" : "OMOP-ProcedureOccurrence.quantity",
+      "path" : "OMOP-ProcedureOccurrence.quantity",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -94,8 +94,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PROVIDER_ID",
-      "path" : "OMOP-ProcedureOccurrence.PROVIDER_ID",
+      "id" : "OMOP-ProcedureOccurrence.provider_id",
+      "path" : "OMOP-ProcedureOccurrence.provider_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -103,8 +103,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.VISIT_OCCURRENCE_ID",
-      "path" : "OMOP-ProcedureOccurrence.VISIT_OCCURRENCE_ID",
+      "id" : "OMOP-ProcedureOccurrence.visit_occurrence_id",
+      "path" : "OMOP-ProcedureOccurrence.visit_occurrence_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -112,8 +112,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.VISIT_DETAIL_ID",
-      "path" : "OMOP-ProcedureOccurrence.VISIT_DETAIL_ID",
+      "id" : "OMOP-ProcedureOccurrence.visit_detail_id",
+      "path" : "OMOP-ProcedureOccurrence.visit_detail_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -121,8 +121,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PROCEDURE_SOURCE_VALUE",
-      "path" : "OMOP-ProcedureOccurrence.PROCEDURE_SOURCE_VALUE",
+      "id" : "OMOP-ProcedureOccurrence.procedure_source_value",
+      "path" : "OMOP-ProcedureOccurrence.procedure_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -130,8 +130,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PROCEDURE_SOURCE_CONCEPT_ID",
-      "path" : "OMOP-ProcedureOccurrence.PROCEDURE_SOURCE_CONCEPT_ID",
+      "id" : "OMOP-ProcedureOccurrence.procedure_source_concept_id",
+      "path" : "OMOP-ProcedureOccurrence.procedure_source_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -139,8 +139,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.MODIFIER_SOURCE_VALUE",
-      "path" : "OMOP-ProcedureOccurrence.MODIFIER_SOURCE_VALUE",
+      "id" : "OMOP-ProcedureOccurrence.modifier_source_value",
+      "path" : "OMOP-ProcedureOccurrence.modifier_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -148,8 +148,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PROCEDURE_END_DATE",
-      "path" : "OMOP-ProcedureOccurrence.PROCEDURE_END_DATE",
+      "id" : "OMOP-ProcedureOccurrence.procedure_end_date",
+      "path" : "OMOP-ProcedureOccurrence.procedure_end_date",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -157,8 +157,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/date" ]
       } ]
     }, {
-      "id" : "OMOP-ProcedureOccurrence.PROCEDURE_END_DATETIME",
-      "path" : "OMOP-ProcedureOccurrence.PROCEDURE_END_DATETIME",
+      "id" : "OMOP-ProcedureOccurrence.procedure_end_datetime",
+      "path" : "OMOP-ProcedureOccurrence.procedure_end_datetime",
       "min" : 0,
       "max" : "1",
       "type" : [ {

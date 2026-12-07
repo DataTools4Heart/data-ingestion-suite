@@ -7,11 +7,11 @@
   "source" : [ {
     "alias" : "omopMeasurement",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-Measurement",
-    "joinOn" : [ "PERSON_ID" ]
+    "joinOn" : [ "person_id" ]
   }, {
     "alias" : "omopVisit",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-VisitOccurrence",
-    "joinOn" : [ "PERSON_ID" ]
+    "joinOn" : [ "person_id" ]
   } ],
   "context" : { },
   "variable" : [ ],
@@ -20,13 +20,13 @@
     "precondition" : {
       "name" : "isValid",
       "language" : "text/fhirpath",
-      "expression" : "iif(MEASUREMENT_CONCEPT_ID = 4099154,iif(VALUE_AS_NUMBER <= 300,true,{}),true)"
+      "expression" : "iif(measurement_concept_id = 4099154,iif(value_as_number <= 300,true,{}),true)"
     },
     "expression" : {
       "name" : "result",
       "language" : "application/fhir-template+json",
       "value" : {
-        "id" : "{{mpp:getHashedId('Observation', MEASUREMENT_ID.toString() & MEASUREMENT_CONCEPT_ID.toString() & 'vitalsign')}}",
+        "id" : "{{mpp:getHashedId('Observation', measurement_id.toString() & measurement_concept_id.toString() & 'vitalsign')}}",
         "meta" : {
           "profile" : [ "https://datatools4heart.eu/fhir/StructureDefinition/HFR-VitalSign" ]
         },
@@ -41,19 +41,19 @@
         "code" : {
           "coding" : [ {
             "system" : "http://loinc.org",
-            "code" : "{{iif(MEASUREMENT_CONCEPT_ID = 4099154, '29463-7', '8302-2')}}",
+            "code" : "{{iif(measurement_concept_id = 4099154, '29463-7', '8302-2')}}",
             "@sliceName" : "loincCode"
           } ]
         },
-        "effectiveDateTime" : "{{MEASUREMENT_DATE.utl:toFhirDateTime('yyyy-MM-dd')}}",
+        "effectiveDateTime" : "{{measurement_date.utl:toFhirDateTime('yyyy-MM-dd')}}",
         "valueQuantity" : {
           "system" : "http://unitsofmeasure.org",
-          "code" : "{{iif(MEASUREMENT_CONCEPT_ID = 4099154, 'kg', 'cm')}}",
-          "value" : "{{VALUE_AS_NUMBER}}",
-          "unit" : "{{iif(MEASUREMENT_CONCEPT_ID = 4099154, 'kg', 'cm')}}"
+          "code" : "{{iif(measurement_concept_id = 4099154, 'kg', 'cm')}}",
+          "value" : "{{value_as_number}}",
+          "unit" : "{{iif(measurement_concept_id = 4099154, 'kg', 'cm')}}"
         },
-        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', PERSON_ID.toString())}}",
-        "encounter" : "{{? %omopVisit.select(iif($this.VISIT_START_DATE <= %context.MEASUREMENT_DATE and $this.VISIT_END_DATE >= %context.MEASUREMENT_DATE, mpp:createFhirReferenceWithHashedId('Encounter', $this.VISIT_OCCURRENCE_ID.toString()),{})).first()}}",
+        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
+        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}",
         "status" : "final"
       }
     }

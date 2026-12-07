@@ -7,15 +7,15 @@
   "source" : [ {
     "alias" : "omopMeasurement",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-Measurement",
-    "joinOn" : [ "PERSON_ID" ]
+    "joinOn" : [ "person_id" ]
   }, {
     "alias" : "omopPatient",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-Person",
-    "joinOn" : [ "PERSON_ID" ]
+    "joinOn" : [ "person_id" ]
   }, {
     "alias" : "omopVisit",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-VisitOccurrence",
-    "joinOn" : [ "PERSON_ID" ]
+    "joinOn" : [ "person_id" ]
   } ],
   "context" : {
     "labCodeConversion" : {
@@ -34,20 +34,20 @@
   "variable" : [ {
     "name" : "troponinULN",
     "language" : "text/fhirpath",
-    "expression" : "iif(MEASUREMENT_CONCEPT_ID = 37208543, 0.04, iif(MEASUREMENT_CONCEPT_ID = 36306105, iif(%omopPatient.GENDER_CONCEPT_ID = 8507, 54, iif(%omopPatient.GENDER_CONCEPT_ID = 8532, 33, 45)), iif(MEASUREMENT_CONCEPT_ID = 37172285 or MEASUREMENT_CONCEPT_ID = 37172919, 14, {})))"
+    "expression" : "iif(measurement_concept_id = 37208543, 0.04, iif(measurement_concept_id = 36306105, iif(%omopPatient.gender_concept_id = 8507, 54, iif(%omopPatient.gender_concept_id = 8532, 33, 45)), iif(measurement_concept_id = 37172285 or measurement_concept_id = 37172919, 14, {})))"
   } ],
   "mapping" : [ {
     "description" : "Mapping from OMOP Measurement to the DT4H LabResult profile.\n\nFor ferritin values, only entries less than or equal to 2000 are retained.",
     "precondition" : {
       "name" : "isLabResult",
       "language" : "text/fhirpath",
-      "expression" : "mpp:getConcept(%labCodeConversion, MEASUREMENT_CONCEPT_ID.toString()).exists() and mpp:convertAndReturnQuantity(%labCodeConversion, MEASUREMENT_CONCEPT_ID.toString(), VALUE_AS_NUMBER, (UNIT_CONCEPT_ID | '').first().toString()).exists() and iif(MEASUREMENT_CONCEPT_ID = 3001122,iif(VALUE_AS_NUMBER <= 2000,true,false),true)"
+      "expression" : "mpp:getConcept(%labCodeConversion, measurement_concept_id.toString()).exists() and mpp:convertAndReturnQuantity(%labCodeConversion, measurement_concept_id.toString(), value_as_number, (unit_concept_id | '').first().toString()).exists() and iif(measurement_concept_id = 3001122,iif(value_as_number <= 2000,true,false),true)"
     },
     "expression" : {
       "name" : "labResults",
       "language" : "application/fhir-template+json",
       "value" : {
-        "id" : "{{mpp:getHashedId('Observation', ID_PREFIX & MEASUREMENT_ID.toString())}}",
+        "id" : "{{mpp:getHashedId('Observation', id_prefix & measurement_id.toString())}}",
         "meta" : {
           "source" : "{{%sourceSystem.sourceUri}}",
           "profile" : [ "https://datatools4heart.eu/fhir/StructureDefinition/HFR-LabResult" ]
@@ -63,7 +63,7 @@
         } ],
         "code" : {
           "coding" : [ {
-            "{{#loincCoding}}" : "{{mpp:getConcept(%labCodeConversion, MEASUREMENT_CONCEPT_ID.toString())}}",
+            "{{#loincCoding}}" : "{{mpp:getConcept(%labCodeConversion, measurement_concept_id.toString())}}",
             "{{*}}" : {
               "system" : "http://loinc.org",
               "code" : "{{%loincCoding.target_code}}",
@@ -72,12 +72,12 @@
             "@sliceName" : "loincCode"
           } ]
         },
-        "effectiveDateTime" : "{{iif(MEASUREMENT_DATETIME.empty(), MEASUREMENT_DATE, MEASUREMENT_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'))}}",
-        "valueQuantity" : "{{mpp:convertAndReturnQuantity(%labCodeConversion, MEASUREMENT_CONCEPT_ID.toString(), VALUE_AS_NUMBER, (UNIT_CONCEPT_ID | '').first().toString())}}",
-        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', PERSON_ID.toString())}}",
-        "encounter" : "{{? %omopVisit.select(iif($this.VISIT_START_DATE <= %context.MEASUREMENT_DATE and $this.VISIT_END_DATE >= %context.MEASUREMENT_DATE, mpp:createFhirReferenceWithHashedId('Encounter', $this.VISIT_OCCURRENCE_ID.toString()),{})).first()}}",
+        "effectiveDateTime" : "{{iif(measurement_datetime.empty(), measurement_date, measurement_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'))}}",
+        "valueQuantity" : "{{mpp:convertAndReturnQuantity(%labCodeConversion, measurement_concept_id.toString(), value_as_number, (unit_concept_id | '').first().toString())}}",
+        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
+        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}",
         "interpretation" : {
-          "{{#interpretationVar}}" : "{{iif(%troponinULN.exists(), iif(VALUE_AS_NUMBER > %troponinULN, 'H', 'N'), {})}}",
+          "{{#interpretationVar}}" : "{{iif(%troponinULN.exists(), iif(value_as_number > %troponinULN, 'H', 'N'), {})}}",
           "{{*}}" : {
             "coding" : [ {
               "system" : "http://hl7.org/fhir/ValueSet/observation-interpretation",
@@ -92,13 +92,13 @@
     "precondition" : {
       "name" : "isVitalSign",
       "language" : "text/fhirpath",
-      "expression" : "iif(MEASUREMENT_CONCEPT_ID = 4099154 or MEASUREMENT_CONCEPT_ID = 4239408 or MEASUREMENT_CONCEPT_ID = 3027018 or MEASUREMENT_CONCEPT_ID = 3004249 or MEASUREMENT_CONCEPT_ID = 4152194,iif(VALUE_AS_NUMBER <= 300,mpp:getConcept(%vitalSignCodeConversion, MEASUREMENT_CONCEPT_ID.toString()),{}),mpp:getConcept(%vitalSignCodeConversion, MEASUREMENT_CONCEPT_ID.toString())).exists()"
+      "expression" : "iif(measurement_concept_id = 4099154 or measurement_concept_id = 4239408 or measurement_concept_id = 3027018 or measurement_concept_id = 3004249 or measurement_concept_id = 4152194,iif(value_as_number <= 300,mpp:getConcept(%vitalSignCodeConversion, measurement_concept_id.toString()),{}),mpp:getConcept(%vitalSignCodeConversion, measurement_concept_id.toString())).exists()"
     },
     "expression" : {
       "name" : "vitalSigns",
       "language" : "application/fhir-template+json",
       "value" : {
-        "id" : "{{mpp:getHashedId('Observation', ID_PREFIX & MEASUREMENT_ID.toString())}}",
+        "id" : "{{mpp:getHashedId('Observation', id_prefix & measurement_id.toString())}}",
         "meta" : {
           "profile" : [ "https://datatools4heart.eu/fhir/StructureDefinition/HFR-VitalSign" ]
         },
@@ -112,7 +112,7 @@
         } ],
         "code" : {
           "coding" : [ {
-            "{{#loincCoding}}" : "{{mpp:getConcept(%vitalSignCodeConversion, MEASUREMENT_CONCEPT_ID.toString())}}",
+            "{{#loincCoding}}" : "{{mpp:getConcept(%vitalSignCodeConversion, measurement_concept_id.toString())}}",
             "{{*}}" : {
               "system" : "http://loinc.org",
               "code" : "{{%loincCoding.target_code}}",
@@ -121,15 +121,15 @@
             "@sliceName" : "loincCode"
           } ]
         },
-        "effectiveDateTime" : "{{iif(MEASUREMENT_DATETIME.empty(),MEASUREMENT_DATE,MEASUREMENT_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'))}}",
+        "effectiveDateTime" : "{{iif(measurement_datetime.empty(),measurement_date,measurement_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'))}}",
         "valueQuantity" : {
           "system" : "http://unitsofmeasure.org",
-          "code" : "{{mpp:getConcept(%vitalSignCodeConversion, MEASUREMENT_CONCEPT_ID.toString(), 'target_unit')}}",
-          "value" : "{{VALUE_AS_NUMBER}}",
-          "unit" : "{{mpp:getConcept(%vitalSignCodeConversion, MEASUREMENT_CONCEPT_ID.toString(), 'target_unit')}}"
+          "code" : "{{mpp:getConcept(%vitalSignCodeConversion, measurement_concept_id.toString(), 'target_unit')}}",
+          "value" : "{{value_as_number}}",
+          "unit" : "{{mpp:getConcept(%vitalSignCodeConversion, measurement_concept_id.toString(), 'target_unit')}}"
         },
-        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', PERSON_ID.toString())}}",
-        "encounter" : "{{? %omopVisit.select(iif($this.VISIT_START_DATE <= %context.MEASUREMENT_DATE and $this.VISIT_END_DATE >= %context.MEASUREMENT_DATE, mpp:createFhirReferenceWithHashedId('Encounter', $this.VISIT_OCCURRENCE_ID.toString()),{})).first()}}",
+        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
+        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}",
         "status" : "final"
       }
     }
@@ -137,13 +137,13 @@
     "precondition" : {
       "name" : "nyhaCondition",
       "language" : "text/fhirpath",
-      "expression" : "MEASUREMENT_CONCEPT_ID = 1002237 and VALUE_SOURCE_VALUE.exists()"
+      "expression" : "measurement_concept_id = 1002237 and value_source_value.exists()"
     },
     "expression" : {
       "name" : "nyha",
       "language" : "application/fhir-template+json",
       "value" : {
-        "id" : "{{mpp:getHashedId('Observation', ID_PREFIX & MEASUREMENT_ID.toString() & 'nyha')}}",
+        "id" : "{{mpp:getHashedId('Observation', id_prefix & measurement_id.toString() & 'nyha')}}",
         "meta" : {
           "profile" : [ "https://datatools4heart.eu/fhir/StructureDefinition/HFR-NYHAAssessment" ]
         },
@@ -163,13 +163,13 @@
             "@sliceName" : "loincCode"
           } ]
         },
-        "effectiveDateTime" : "{{iif(MEASUREMENT_DATETIME.empty(), MEASUREMENT_DATE ,MEASUREMENT_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'))}}",
+        "effectiveDateTime" : "{{iif(measurement_datetime.empty(), measurement_date ,measurement_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'))}}",
         "valueCodeableConcept" : {
-          "{{#nyhaCategory}}" : "{{mpp:getConcept(%nyhaConversion, VALUE_SOURCE_VALUE.utl:split('.').first().utl:trim())}}",
+          "{{#nyhaCategory}}" : "{{mpp:getConcept(%nyhaConversion, value_source_value.utl:split('.').first().utl:trim())}}",
           "{{?}}" : "{{utl:createFhirCodeableConcept('http://loinc.org', %nyhaCategory.target_code, %nyhaCategory.target_display)}}"
         },
-        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', PERSON_ID.toString())}}",
-        "encounter" : "{{? %omopVisit.select(iif($this.VISIT_START_DATE <= %context.MEASUREMENT_DATE and $this.VISIT_END_DATE >= %context.MEASUREMENT_DATE, mpp:createFhirReferenceWithHashedId('Encounter', $this.VISIT_OCCURRENCE_ID.toString()),{})).first()}}",
+        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
+        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}",
         "status" : "final"
       }
     }
