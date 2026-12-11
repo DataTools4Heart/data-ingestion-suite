@@ -22,8 +22,8 @@
         "code" : "Element"
       } ]
     }, {
-      "id" : "OMOP-Death.PERSON_ID",
-      "path" : "OMOP-Death.PERSON_ID",
+      "id" : "OMOP-Death.person_id",
+      "path" : "OMOP-Death.person_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -31,8 +31,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Death.DEATH_DATE",
-      "path" : "OMOP-Death.DEATH_DATE",
+      "id" : "OMOP-Death.death_date",
+      "path" : "OMOP-Death.death_date",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -40,8 +40,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/date" ]
       } ]
     }, {
-      "id" : "OMOP-Death.DEATH_DATETIME",
-      "path" : "OMOP-Death.DEATH_DATETIME",
+      "id" : "OMOP-Death.death_datetime",
+      "path" : "OMOP-Death.death_datetime",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -49,8 +49,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/dateTime" ]
       } ]
     }, {
-      "id" : "OMOP-Death.DEATH_TYPE_CONCEPT_ID",
-      "path" : "OMOP-Death.DEATH_TYPE_CONCEPT_ID",
+      "id" : "OMOP-Death.death_type_concept_id",
+      "path" : "OMOP-Death.death_type_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -58,8 +58,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Death.CAUSE_CONCEPT_ID",
-      "path" : "OMOP-Death.CAUSE_CONCEPT_ID",
+      "id" : "OMOP-Death.cause_concept_id",
+      "path" : "OMOP-Death.cause_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -67,8 +67,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Death.CAUSE_SOURCE_VALUE",
-      "path" : "OMOP-Death.CAUSE_SOURCE_VALUE",
+      "id" : "OMOP-Death.cause_source_value",
+      "path" : "OMOP-Death.cause_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -76,8 +76,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Death.CAUSE_SOURCE_CONCEPT_ID",
-      "path" : "OMOP-Death.CAUSE_SOURCE_CONCEPT_ID",
+      "id" : "OMOP-Death.cause_source_concept_id",
+      "path" : "OMOP-Death.cause_source_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {

@@ -22,8 +22,8 @@
         "code" : "Element"
       } ]
     }, {
-      "id" : "OMOP-Measurement.MEASUREMENT_ID",
-      "path" : "OMOP-Measurement.MEASUREMENT_ID",
+      "id" : "OMOP-Measurement.measurement_id",
+      "path" : "OMOP-Measurement.measurement_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -31,8 +31,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.PERSON_ID",
-      "path" : "OMOP-Measurement.PERSON_ID",
+      "id" : "OMOP-Measurement.person_id",
+      "path" : "OMOP-Measurement.person_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -40,8 +40,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.MEASUREMENT_CONCEPT_ID",
-      "path" : "OMOP-Measurement.MEASUREMENT_CONCEPT_ID",
+      "id" : "OMOP-Measurement.measurement_concept_id",
+      "path" : "OMOP-Measurement.measurement_concept_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -49,8 +49,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.MEASUREMENT_DATE",
-      "path" : "OMOP-Measurement.MEASUREMENT_DATE",
+      "id" : "OMOP-Measurement.measurement_date",
+      "path" : "OMOP-Measurement.measurement_date",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -58,8 +58,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/date" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.MEASUREMENT_DATETIME",
-      "path" : "OMOP-Measurement.MEASUREMENT_DATETIME",
+      "id" : "OMOP-Measurement.measurement_datetime",
+      "path" : "OMOP-Measurement.measurement_datetime",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -67,8 +67,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/dateTime" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.MEASUREMENT_TIME",
-      "path" : "OMOP-Measurement.MEASUREMENT_TIME",
+      "id" : "OMOP-Measurement.measurement_time",
+      "path" : "OMOP-Measurement.measurement_time",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -76,8 +76,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.MEASUREMENT_TYPE_CONCEPT_ID",
-      "path" : "OMOP-Measurement.MEASUREMENT_TYPE_CONCEPT_ID",
+      "id" : "OMOP-Measurement.measurement_type_concept_id",
+      "path" : "OMOP-Measurement.measurement_type_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -85,8 +85,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.OPERATOR_CONCEPT_ID",
-      "path" : "OMOP-Measurement.OPERATOR_CONCEPT_ID",
+      "id" : "OMOP-Measurement.operator_concept_id",
+      "path" : "OMOP-Measurement.operator_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -94,8 +94,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.VALUE_AS_NUMBER",
-      "path" : "OMOP-Measurement.VALUE_AS_NUMBER",
+      "id" : "OMOP-Measurement.value_as_number",
+      "path" : "OMOP-Measurement.value_as_number",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -103,8 +103,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/decimal" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.VALUE_AS_CONCEPT_ID",
-      "path" : "OMOP-Measurement.VALUE_AS_CONCEPT_ID",
+      "id" : "OMOP-Measurement.value_as_concept_id",
+      "path" : "OMOP-Measurement.value_as_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -112,8 +112,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.UNIT_CONCEPT_ID",
-      "path" : "OMOP-Measurement.UNIT_CONCEPT_ID",
+      "id" : "OMOP-Measurement.unit_concept_id",
+      "path" : "OMOP-Measurement.unit_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -121,8 +121,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.RANGE_LOW",
-      "path" : "OMOP-Measurement.RANGE_LOW",
+      "id" : "OMOP-Measurement.range_low",
+      "path" : "OMOP-Measurement.range_low",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -130,8 +130,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/decimal" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.RANGE_HIGH",
-      "path" : "OMOP-Measurement.RANGE_HIGH",
+      "id" : "OMOP-Measurement.range_high",
+      "path" : "OMOP-Measurement.range_high",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -139,8 +139,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/decimal" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.PROVIDER_ID",
-      "path" : "OMOP-Measurement.PROVIDER_ID",
+      "id" : "OMOP-Measurement.provider_id",
+      "path" : "OMOP-Measurement.provider_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -148,8 +148,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.VISIT_OCCURRENCE_ID",
-      "path" : "OMOP-Measurement.VISIT_OCCURRENCE_ID",
+      "id" : "OMOP-Measurement.visit_occurrence_id",
+      "path" : "OMOP-Measurement.visit_occurrence_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -157,8 +157,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.VISIT_DETAIL_ID",
-      "path" : "OMOP-Measurement.VISIT_DETAIL_ID",
+      "id" : "OMOP-Measurement.visit_detail_id",
+      "path" : "OMOP-Measurement.visit_detail_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -166,8 +166,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.MEASUREMENT_SOURCE_VALUE",
-      "path" : "OMOP-Measurement.MEASUREMENT_SOURCE_VALUE",
+      "id" : "OMOP-Measurement.measurement_source_value",
+      "path" : "OMOP-Measurement.measurement_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -175,8 +175,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.MEASUREMENT_SOURCE_CONCEPT_ID",
-      "path" : "OMOP-Measurement.MEASUREMENT_SOURCE_CONCEPT_ID",
+      "id" : "OMOP-Measurement.measurement_source_concept_id",
+      "path" : "OMOP-Measurement.measurement_source_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -184,8 +184,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.UNIT_SOURCE_VALUE",
-      "path" : "OMOP-Measurement.UNIT_SOURCE_VALUE",
+      "id" : "OMOP-Measurement.unit_source_value",
+      "path" : "OMOP-Measurement.unit_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -193,8 +193,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.VALUE_SOURCE_VALUE",
-      "path" : "OMOP-Measurement.VALUE_SOURCE_VALUE",
+      "id" : "OMOP-Measurement.value_source_value",
+      "path" : "OMOP-Measurement.value_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -202,8 +202,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.UNIT_SOURCE_CONCEPT_ID",
-      "path" : "OMOP-Measurement.UNIT_SOURCE_CONCEPT_ID",
+      "id" : "OMOP-Measurement.unit_source_concept_id",
+      "path" : "OMOP-Measurement.unit_source_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -211,8 +211,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.MEASUREMENT_EVENT_ID",
-      "path" : "OMOP-Measurement.MEASUREMENT_EVENT_ID",
+      "id" : "OMOP-Measurement.measurement_event_id",
+      "path" : "OMOP-Measurement.measurement_event_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -220,8 +220,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Measurement.MEAS_EVENT_FIELD_CONCEPT_ID",
-      "path" : "OMOP-Measurement.MEAS_EVENT_FIELD_CONCEPT_ID",
+      "id" : "OMOP-Measurement.meas_event_field_concept_id",
+      "path" : "OMOP-Measurement.meas_event_field_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {

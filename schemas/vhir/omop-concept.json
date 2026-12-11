@@ -22,8 +22,8 @@
         "code" : "Element"
       } ]
     }, {
-      "id" : "OMOP-Concept.CONCEPT_ID",
-      "path" : "OMOP-Concept.CONCEPT_ID",
+      "id" : "OMOP-Concept.concept_id",
+      "path" : "OMOP-Concept.concept_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -31,8 +31,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Concept.CONCEPT_NAME",
-      "path" : "OMOP-Concept.CONCEPT_NAME",
+      "id" : "OMOP-Concept.concept_name",
+      "path" : "OMOP-Concept.concept_name",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -40,8 +40,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Concept.DOMAIN_ID",
-      "path" : "OMOP-Concept.DOMAIN_ID",
+      "id" : "OMOP-Concept.domain_id",
+      "path" : "OMOP-Concept.domain_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -49,8 +49,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Concept.VOCABULARY_ID",
-      "path" : "OMOP-Concept.VOCABULARY_ID",
+      "id" : "OMOP-Concept.vocabulary_id",
+      "path" : "OMOP-Concept.vocabulary_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -58,8 +58,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Concept.CONCEPT_CLASS_ID",
-      "path" : "OMOP-Concept.CONCEPT_CLASS_ID",
+      "id" : "OMOP-Concept.concept_class_id",
+      "path" : "OMOP-Concept.concept_class_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -67,8 +67,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Concept.STANDARD_CONCEPT",
-      "path" : "OMOP-Concept.STANDARD_CONCEPT",
+      "id" : "OMOP-Concept.standard_concept",
+      "path" : "OMOP-Concept.standard_concept",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -76,8 +76,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Concept.CONCEPT_CODE",
-      "path" : "OMOP-Concept.CONCEPT_CODE",
+      "id" : "OMOP-Concept.concept_code",
+      "path" : "OMOP-Concept.concept_code",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -85,8 +85,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Concept.VALID_START_DATE",
-      "path" : "OMOP-Concept.VALID_START_DATE",
+      "id" : "OMOP-Concept.valid_start_date",
+      "path" : "OMOP-Concept.valid_start_date",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -94,8 +94,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/date" ]
       } ]
     }, {
-      "id" : "OMOP-Concept.VALID_END_DATE",
-      "path" : "OMOP-Concept.VALID_END_DATE",
+      "id" : "OMOP-Concept.valid_end_date",
+      "path" : "OMOP-Concept.valid_end_date",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -103,8 +103,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/date" ]
       } ]
     }, {
-      "id" : "OMOP-Concept.INVALID_REASON",
-      "path" : "OMOP-Concept.INVALID_REASON",
+      "id" : "OMOP-Concept.invalid_reason",
+      "path" : "OMOP-Concept.invalid_reason",
       "min" : 0,
       "max" : "1",
       "type" : [ {

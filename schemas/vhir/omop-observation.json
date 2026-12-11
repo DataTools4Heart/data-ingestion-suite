@@ -22,8 +22,8 @@
         "code" : "Element"
       } ]
     }, {
-      "id" : "OMOP-Observation.OBSERVATION_ID",
-      "path" : "OMOP-Observation.OBSERVATION_ID",
+      "id" : "OMOP-Observation.observation_id",
+      "path" : "OMOP-Observation.observation_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -31,8 +31,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.PERSON_ID",
-      "path" : "OMOP-Observation.PERSON_ID",
+      "id" : "OMOP-Observation.person_id",
+      "path" : "OMOP-Observation.person_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -40,8 +40,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.OBSERVATION_CONCEPT_ID",
-      "path" : "OMOP-Observation.OBSERVATION_CONCEPT_ID",
+      "id" : "OMOP-Observation.observation_concept_id",
+      "path" : "OMOP-Observation.observation_concept_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -49,8 +49,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.OBSERVATION_DATE",
-      "path" : "OMOP-Observation.OBSERVATION_DATE",
+      "id" : "OMOP-Observation.observation_date",
+      "path" : "OMOP-Observation.observation_date",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -58,8 +58,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/date" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.OBSERVATION_DATETIME",
-      "path" : "OMOP-Observation.OBSERVATION_DATETIME",
+      "id" : "OMOP-Observation.observation_datetime",
+      "path" : "OMOP-Observation.observation_datetime",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -67,8 +67,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/dateTime" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.OBSERVATION_TYPE_CONCEPT_ID",
-      "path" : "OMOP-Observation.OBSERVATION_TYPE_CONCEPT_ID",
+      "id" : "OMOP-Observation.observation_type_concept_id",
+      "path" : "OMOP-Observation.observation_type_concept_id",
       "min" : 1,
       "max" : "1",
       "type" : [ {
@@ -76,8 +76,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.VALUE_AS_NUMBER",
-      "path" : "OMOP-Observation.VALUE_AS_NUMBER",
+      "id" : "OMOP-Observation.value_as_number",
+      "path" : "OMOP-Observation.value_as_number",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -85,8 +85,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/decimal" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.VALUE_AS_STRING",
-      "path" : "OMOP-Observation.VALUE_AS_STRING",
+      "id" : "OMOP-Observation.value_as_string",
+      "path" : "OMOP-Observation.value_as_string",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -94,8 +94,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.VALUE_AS_CONCEPT_ID",
-      "path" : "OMOP-Observation.VALUE_AS_CONCEPT_ID",
+      "id" : "OMOP-Observation.value_as_concept_id",
+      "path" : "OMOP-Observation.value_as_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -103,8 +103,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.QUALIFIER_CONCEPT_ID",
-      "path" : "OMOP-Observation.QUALIFIER_CONCEPT_ID",
+      "id" : "OMOP-Observation.qualifier_concept_id",
+      "path" : "OMOP-Observation.qualifier_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -112,8 +112,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.UNIT_CONCEPT_ID",
-      "path" : "OMOP-Observation.UNIT_CONCEPT_ID",
+      "id" : "OMOP-Observation.unit_concept_id",
+      "path" : "OMOP-Observation.unit_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -121,8 +121,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.PROVIDER_ID",
-      "path" : "OMOP-Observation.PROVIDER_ID",
+      "id" : "OMOP-Observation.provider_id",
+      "path" : "OMOP-Observation.provider_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -130,8 +130,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.VISIT_OCCURRENCE_ID",
-      "path" : "OMOP-Observation.VISIT_OCCURRENCE_ID",
+      "id" : "OMOP-Observation.visit_occurrence_id",
+      "path" : "OMOP-Observation.visit_occurrence_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -139,8 +139,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.VISIT_DETAIL_ID",
-      "path" : "OMOP-Observation.VISIT_DETAIL_ID",
+      "id" : "OMOP-Observation.visit_detail_id",
+      "path" : "OMOP-Observation.visit_detail_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -148,8 +148,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.OBSERVATION_SOURCE_VALUE",
-      "path" : "OMOP-Observation.OBSERVATION_SOURCE_VALUE",
+      "id" : "OMOP-Observation.observation_source_value",
+      "path" : "OMOP-Observation.observation_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -157,8 +157,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.OBSERVATION_SOURCE_CONCEPT_ID",
-      "path" : "OMOP-Observation.OBSERVATION_SOURCE_CONCEPT_ID",
+      "id" : "OMOP-Observation.observation_source_concept_id",
+      "path" : "OMOP-Observation.observation_source_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -166,8 +166,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.UNIT_SOURCE_VALUE",
-      "path" : "OMOP-Observation.UNIT_SOURCE_VALUE",
+      "id" : "OMOP-Observation.unit_source_value",
+      "path" : "OMOP-Observation.unit_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -175,8 +175,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.QUALIFIER_SOURCE_VALUE",
-      "path" : "OMOP-Observation.QUALIFIER_SOURCE_VALUE",
+      "id" : "OMOP-Observation.qualifier_source_value",
+      "path" : "OMOP-Observation.qualifier_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -184,8 +184,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.CARE_SITE_REQ_ID",
-      "path" : "OMOP-Observation.CARE_SITE_REQ_ID",
+      "id" : "OMOP-Observation.care_site_req_id",
+      "path" : "OMOP-Observation.care_site_req_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -193,8 +193,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.VALUE_SOURCE_VALUE",
-      "path" : "OMOP-Observation.VALUE_SOURCE_VALUE",
+      "id" : "OMOP-Observation.value_source_value",
+      "path" : "OMOP-Observation.value_source_value",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -202,8 +202,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/string" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.OBSERVATION_EVENT_ID",
-      "path" : "OMOP-Observation.OBSERVATION_EVENT_ID",
+      "id" : "OMOP-Observation.observation_event_id",
+      "path" : "OMOP-Observation.observation_event_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {
@@ -211,8 +211,8 @@
         "profile" : [ "http://hl7.org/fhir/StructureDefinition/integer" ]
       } ]
     }, {
-      "id" : "OMOP-Observation.OBS_EVENT_FIELD_CONCEPT_ID",
-      "path" : "OMOP-Observation.OBS_EVENT_FIELD_CONCEPT_ID",
+      "id" : "OMOP-Observation.obs_event_field_concept_id",
+      "path" : "OMOP-Observation.obs_event_field_concept_id",
       "min" : 0,
       "max" : "1",
       "type" : [ {

@@ -7,11 +7,11 @@
   "source" : [ {
     "alias" : "omopMeasurement",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-Measurement",
-    "joinOn" : [ "PERSON_ID" ]
+    "joinOn" : [ "person_id" ]
   }, {
     "alias" : "omopVisit",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-VisitOccurrence",
-    "joinOn" : [ "PERSON_ID" ]
+    "joinOn" : [ "person_id" ]
   } ],
   "context" : {
     "ecgCodeConversion" : {
@@ -21,17 +21,17 @@
   },
   "variable" : [ ],
   "mapping" : [ {
-    "description" : "One HFR-Electrocardiograph Observation per ECG. VHIR stores each ECG parameter as a separate MEASUREMENT row; the job's preprocessSql groups the rows of one patient into arrays (MEASUREMENT_CONCEPT_ID, VALUE_AS_NUMBER) by MEASUREMENT_DATETIME, or by MEASUREMENT_DATE for rows without a time (MEASUREMENT_DATETIME is optional), so several ECGs on one day stay separate panels. For a group without a time, MEASUREMENT_DATETIME is empty and effectiveDateTime falls back to MEASUREMENT_DATE. Exact duplicate rows (same parameter and value in a group) are removed; different values for the same parameter are all kept as components. Each array element becomes a component, coded with ecg-omop-to-loinc-concept-map.csv; elements whose concept is not in that map are skipped.",
+    "description" : "One HFR-Electrocardiograph Observation per ECG. VHIR stores each ECG parameter as a separate MEASUREMENT row; the job's preprocessSql groups the rows of one patient into arrays (measurement_concept_id, value_as_number) by measurement_datetime, or by measurement_date for rows without a time (measurement_datetime is optional), so several ECGs on one day stay separate panels. For a group without a time, measurement_datetime is empty and effectiveDateTime falls back to measurement_date. Exact duplicate rows (same parameter and value in a group) are removed; different values for the same parameter are all kept as components. Each array element becomes a component, coded with ecg-omop-to-loinc-concept-map.csv; elements whose concept is not in that map are skipped.",
     "precondition" : {
       "name" : "hasEcgComponent",
       "language" : "text/fhirpath",
-      "expression" : "MEASUREMENT_CONCEPT_ID.where(mpp:getConcept(%ecgCodeConversion, $this.toString()).exists()).exists()"
+      "expression" : "measurement_concept_id.where(mpp:getConcept(%ecgCodeConversion, $this.toString()).exists()).exists()"
     },
     "expression" : {
       "name" : "ecg",
       "language" : "application/fhir-template+json",
       "value" : {
-        "id" : "{{mpp:getHashedId('Observation', PERSON_ID.toString() & '|' & (MEASUREMENT_DATETIME | MEASUREMENT_DATE).first().toString() & 'ecg')}}",
+        "id" : "{{mpp:getHashedId('Observation', person_id.toString() & '|' & (measurement_datetime | measurement_date).first().toString() & 'ecg')}}",
         "meta" : {
           "source" : "{{%sourceSystem.sourceUri}}",
           "profile" : [ "https://datatools4heart.eu/fhir/StructureDefinition/HFR-Electrocardiograph" ]
@@ -53,11 +53,11 @@
             "@sliceName" : "loincCode"
           } ]
         },
-        "effectiveDateTime" : "{{iif(MEASUREMENT_DATETIME.exists(), MEASUREMENT_DATETIME.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), MEASUREMENT_DATE.utl:toFhirDate('yyyy-MM-dd'))}}",
+        "effectiveDateTime" : "{{iif(measurement_datetime.exists(), measurement_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'), measurement_date.utl:toFhirDate('yyyy-MM-dd'))}}",
         "component" : {
           "{{#ind}}" : "{{utl:indices(0, count.toInteger() - 1)}}",
           "{{*}}" : {
-            "{{#ecgCode}}" : "{{mpp:getConcept(%ecgCodeConversion, MEASUREMENT_CONCEPT_ID[%ind].toString())}}",
+            "{{#ecgCode}}" : "{{mpp:getConcept(%ecgCodeConversion, measurement_concept_id[%ind].toString())}}",
             "{{?}}" : {
               "code" : {
                 "coding" : [ {
@@ -67,7 +67,7 @@
                 } ]
               },
               "valueQuantity" : {
-                "value" : "{{VALUE_AS_NUMBER[%ind]}}",
+                "value" : "{{value_as_number[%ind]}}",
                 "unit" : "{{iif(%ecgCode.target_unit = 'ms', 'millisecond', iif(%ecgCode.target_unit = 'deg', 'degree', %ecgCode.target_unit))}}",
                 "system" : "http://unitsofmeasure.org",
                 "code" : "{{%ecgCode.target_unit}}"
@@ -75,8 +75,8 @@
             }
           }
         },
-        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', PERSON_ID.toString())}}",
-        "encounter" : "{{? %omopVisit.select(iif($this.VISIT_START_DATE <= %context.MEASUREMENT_DATE and $this.VISIT_END_DATE >= %context.MEASUREMENT_DATE, mpp:createFhirReferenceWithHashedId('Encounter', $this.VISIT_OCCURRENCE_ID.toString()),{})).first()}}"
+        "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
+        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}"
       }
     }
   } ]
