@@ -12,10 +12,6 @@
     "alias" : "omopPatient",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-Person",
     "joinOn" : [ "person_id" ]
-  }, {
-    "alias" : "omopVisit",
-    "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-VisitOccurrence",
-    "joinOn" : [ "person_id" ]
   } ],
   "context" : {
     "labCodeConversion" : {
@@ -75,7 +71,7 @@
         "effectiveDateTime" : "{{iif(measurement_datetime.empty(), measurement_date, measurement_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'))}}",
         "valueQuantity" : "{{mpp:convertAndReturnQuantity(%labCodeConversion, measurement_concept_id.toString(), value_as_number, (unit_concept_id | '').first().toString())}}",
         "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
-        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}",
+        "encounter" : "{{? %context.encounter_visit_id.select(mpp:createFhirReferenceWithHashedId('Encounter', $this.toString()))}}",
         "interpretation" : {
           "{{#interpretationVar}}" : "{{iif(%troponinULN.exists(), iif(value_as_number > %troponinULN, 'H', 'N'), {})}}",
           "{{*}}" : {
@@ -129,7 +125,7 @@
           "unit" : "{{mpp:getConcept(%vitalSignCodeConversion, measurement_concept_id.toString(), 'target_unit')}}"
         },
         "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
-        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}",
+        "encounter" : "{{? %context.encounter_visit_id.select(mpp:createFhirReferenceWithHashedId('Encounter', $this.toString()))}}",
         "status" : "final"
       }
     }
@@ -169,7 +165,7 @@
           "{{?}}" : "{{utl:createFhirCodeableConcept('http://loinc.org', %nyhaCategory.target_code, %nyhaCategory.target_display)}}"
         },
         "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
-        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}",
+        "encounter" : "{{? %context.encounter_visit_id.select(mpp:createFhirReferenceWithHashedId('Encounter', $this.toString()))}}",
         "status" : "final"
       }
     }

@@ -8,10 +8,6 @@
     "alias" : "observation",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-Observation",
     "joinOn" : [ "person_id" ]
-  }, {
-    "alias" : "omopVisit",
-    "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-VisitOccurrence",
-    "joinOn" : [ "person_id" ]
   } ],
   "context" : {
     "smokingStatusOmopConceptMap" : {
@@ -37,7 +33,7 @@
         },
         "resourceType" : "Observation",
         "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
-        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.observation_date and $this.visit_end_date >= %context.observation_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.observation_date and $this.visit_end_date >= %context.observation_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}",
+        "encounter" : "{{? %context.encounter_visit_id.select(mpp:createFhirReferenceWithHashedId('Encounter', $this.toString()))}}",
         "effectivePeriod" : {
           "start" : "{{iif(observation_datetime.exists(),observation_datetime.utl:toFhirDateTime('yyyy-MM-dd HH:mm:ss' | 'yyyy-MM-dd HH:mm:ss.S'),observation_date)}}"
         },

@@ -8,10 +8,6 @@
     "alias" : "omopDrugExposure",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-DrugExposure",
     "joinOn" : [ "person_id" ]
-  }, {
-    "alias" : "omopVisit",
-    "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-VisitOccurrence",
-    "joinOn" : [ "person_id" ]
   } ],
   "context" : {
     "omopToAtcConceptMap" : {
@@ -46,7 +42,7 @@
           }
         },
         "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
-        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first() }}",
+        "encounter" : "{{? %context.encounter_visit_id.select(mpp:createFhirReferenceWithHashedId('Encounter', $this.toString())) }}",
         "status" : "completed",
         "intent" : "order",
         "effectiveDosePeriod" : {
@@ -93,7 +89,7 @@
           "concept" : "{{utl:createFhirCodeableConcept('http://www.whocc.no/atc',drug_atc_1 , drug_name_1)}}"
         },
         "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
-        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first() }}",
+        "encounter" : "{{? %context.encounter_visit_id.select(mpp:createFhirReferenceWithHashedId('Encounter', $this.toString())) }}",
         "basedOn" : [ "{{mpp:createFhirReferenceWithHashedId('MedicationRequest', id_prefix & drug_exposure_id.toString())}}" ],
         "status" : "completed",
         "intent" : "order",
@@ -142,7 +138,7 @@
           "concept" : "{{utl:createFhirCodeableConcept('http://www.whocc.no/atc',drug_atc_2, drug_name_2)}}"
         },
         "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
-        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.drug_exposure_start_date and $this.visit_end_date >= %context.drug_exposure_start_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first() }}",
+        "encounter" : "{{? %context.encounter_visit_id.select(mpp:createFhirReferenceWithHashedId('Encounter', $this.toString())) }}",
         "basedOn" : [ "{{mpp:createFhirReferenceWithHashedId('MedicationRequest', id_prefix & drug_exposure_id.toString())}}" ],
         "status" : "completed",
         "intent" : "order",

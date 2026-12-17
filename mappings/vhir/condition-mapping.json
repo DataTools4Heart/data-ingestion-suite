@@ -8,10 +8,6 @@
     "alias" : "omopCondition",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-Condition",
     "joinOn" : [ "person_id" ]
-  }, {
-    "alias" : "omopVisit",
-    "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-VisitOccurrence",
-    "joinOn" : [ "person_id" ]
   } ],
   "context" : {
     "symptomMappingContext" : {
@@ -30,7 +26,7 @@
   }, {
     "name" : "relatedEncounter",
     "language" : "text/fhirpath",
-    "expression" : "%omopVisit.where($this.visit_start_date <= %context.condition_start_date and $this.visit_end_date >= %context.condition_start_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.condition_start_date and $this.visit_end_date >= %context.condition_start_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()"
+    "expression" : "%context.encounter_visit_id.select(mpp:createFhirReferenceWithHashedId('Encounter', $this.toString()))"
   } ],
   "mapping" : [ {
     "description" : "Generates a FHIR Condition resource if a condition code is present and does not represent a symptom.",

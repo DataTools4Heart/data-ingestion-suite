@@ -8,10 +8,6 @@
     "alias" : "omopMeasurement",
     "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-Measurement",
     "joinOn" : [ "person_id" ]
-  }, {
-    "alias" : "omopVisit",
-    "url" : "https://www.vallhebron.com/fhir/StructureDefinition/OMOP-VisitOccurrence",
-    "joinOn" : [ "person_id" ]
   } ],
   "context" : {
     "ecgCodeConversion" : {
@@ -76,7 +72,7 @@
           }
         },
         "subject" : "{{mpp:createFhirReferenceWithHashedId('Patient', person_id.toString())}}",
-        "encounter" : "{{? %omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date and $this.visit_occurrence_id.startsWith('sidiap').not()).combine(%omopVisit.where($this.visit_start_date <= %context.measurement_date and $this.visit_end_date >= %context.measurement_date)).select(mpp:createFhirReferenceWithHashedId('Encounter', $this.visit_occurrence_id.toString())).first()}}"
+        "encounter" : "{{? %context.encounter_visit_id.select(mpp:createFhirReferenceWithHashedId('Encounter', $this.toString()))}}"
       }
     }
   } ]
